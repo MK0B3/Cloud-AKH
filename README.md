@@ -27,7 +27,12 @@ Built as an end-to-end cloud engineering project: an event-driven Lambda pipelin
 
 ## Architecture
 
-```mermaid
+![Architecture diagram: a weekly EventBridge cron drives the scraper, AI and email Lambdas through SQS, DynamoDB and S3, while the web app is served through CloudFront, an ALB and EC2](docs/architecture.png)
+
+<details>
+<summary>Diagram source (Mermaid)</summary>
+
+```text
 flowchart TB
     EB["EventBridge<br/>weekly cron"]
     EB --> SCRAPE["scraper-processor<br/>(Lambda)"]
@@ -56,6 +61,8 @@ flowchart TB
     BE --> DDB
     BE --> S3
 ```
+
+</details>
 
 Both SQS queues have dead-letter queues attached, and the email sender reports **partial batch failures** so a single bad record doesn't force the whole batch to retry.
 
